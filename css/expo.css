@@ -2,7 +2,7 @@
 @font-face{font-family:"Cormorant";src:url(../fonts/cormorant-italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
 @font-face{font-family:"Archivo";src:url(../fonts/archivo-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Dela";src:url(../fonts/dela-latin.woff2) format("woff2");font-display:swap}
-:root{--papel:#f2eee6;--papel2:#e9e4d9;--tinta:#151412;--cinza:#5b564e;--azul:#1d2fa3;--linha:rgba(21,20,18,.16);
+:root{--papel:#f2eee6;--papel2:#e9e4d9;--tinta:#151412;--cinza:#514c45;--azul:#1d2fa3;--linha:rgba(21,20,18,.16);
 --serif:"Cormorant","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
 --lento:cubic-bezier(.22,.61,.36,1);--m:clamp(20px,5vw,72px)}
 *,*::before,*::after{box-sizing:border-box}
@@ -229,20 +229,20 @@ body{animation:entra 1.2s var(--lento) both}
  .quadro{width:min(100%,calc((100svh - 90px) * .87))}
  .topo{padding-top:12px;padding-bottom:8px}
 }
-/* WebGL (js/expo-gl.js): telas decorativas por cima ou por trás; sem WebGL nada disso existe */
-.gl-fundo{position:absolute;left:0;top:0;width:100%;height:100%;z-index:-2;pointer-events:none;display:block}
-.gl-tela{position:absolute;display:block;pointer-events:none;z-index:1;background:#fff}
-.escuro .faixa .gl-tela,.sala-escura .faixa .gl-tela{background:#11100e}
-.gl-img .obra a:hover img,.gl-img .obra a:focus-visible img{transform:none}
-.gl-img .cena .rv-img img{transform:none;transition:none}
+/* PALCO (js/palco.js): uma tela WebGL fixa atrás de tudo pinta o espaço e os retratos; o HTML fica por cima */
+#palco{position:fixed;left:0;top:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none}
+.gl-planos main img{opacity:0!important;transform:none!important;transition:none!important}
+.gl-planos .quadro .pilha,.gl-planos .obra .moldura,.gl-planos .ficha .retrato .moldura,.gl-planos .cena .img .moldura,.gl-planos .colagem img,.gl-planos .painel img,.gl-planos .faixa img,.gl-planos .capitulos img,.gl-planos .sala-escura{background:transparent}
+.gl-base .pular,.gl-base .topo,.gl-base main,.gl-base .rodape{transition:opacity .7s var(--lento) .15s}
+.gl-saindo .topo,.gl-saindo main,.gl-saindo .rodape{opacity:0;transition:opacity .4s ease;pointer-events:none}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .js .rv,.js .rv-img img{opacity:1;transform:none}
  .js .pent .traco{stroke-dashoffset:0}
 }
 @media (forced-colors:active){
- .gl-fundo,.gl-tela{display:none}
+ #palco{display:none}
  .nome-fundo,.sfx,.inter .sfx-txt{-webkit-text-stroke:0;color:CanvasText}
  .tinta-img{mix-blend-mode:normal}
 }
-@media print{.topo nav,.pausa,.rodape,.gl-fundo,.gl-tela{display:none}}
+@media print{.topo nav,.pausa,.rodape,#palco{display:none}}
