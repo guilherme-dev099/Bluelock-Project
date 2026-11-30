@@ -229,13 +229,20 @@ body{animation:entra 1.2s var(--lento) both}
  .quadro{width:min(100%,calc((100svh - 90px) * .87))}
  .topo{padding-top:12px;padding-bottom:8px}
 }
+/* WebGL (js/expo-gl.js): telas decorativas por cima ou por trás; sem WebGL nada disso existe */
+.gl-fundo{position:absolute;left:0;top:0;width:100%;height:100%;z-index:-2;pointer-events:none;display:block}
+.gl-tela{position:absolute;display:block;pointer-events:none;z-index:1;background:#fff}
+.escuro .faixa .gl-tela,.sala-escura .faixa .gl-tela{background:#11100e}
+.gl-img .obra a:hover img,.gl-img .obra a:focus-visible img{transform:none}
+.gl-img .cena .rv-img img{transform:none;transition:none}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .js .rv,.js .rv-img img{opacity:1;transform:none}
  .js .pent .traco{stroke-dashoffset:0}
 }
 @media (forced-colors:active){
+ .gl-fundo,.gl-tela{display:none}
  .nome-fundo,.sfx,.inter .sfx-txt{-webkit-text-stroke:0;color:CanvasText}
  .tinta-img{mix-blend-mode:normal}
 }
-@media print{.topo nav,.pausa,.rodape{display:none}}
+@media print{.topo nav,.pausa,.rodape,.gl-fundo,.gl-tela{display:none}}
